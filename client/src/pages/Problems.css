@@ -1,0 +1,516 @@
+
+.problems-page {
+  padding: 35px;
+  max-width: 1400px;
+  margin: auto;
+}
+
+.problems-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.problems-title > div:first-child > span {
+  color: #1E3A5F;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.problems-title h1 {
+  color: #0F172A;
+  font-size: 27px;
+  margin: 9px 0;
+}
+
+.problems-title p {
+  color: #64748B;
+  font-size: 12px;
+}
+
+.problem-count {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #F1F5F9;
+  color: #1E3A5F;
+  padding: 14px 18px;
+  border-radius: 10px;
+}
+
+.problem-count strong,
+.problem-count small {
+  display: block;
+}
+
+.problem-count strong {
+  font-size: 20px;
+}
+
+.problem-count small {
+  color: #64748B;
+  font-size: 10px;
+}
+
+/* Filters */
+
+.problem-filters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.problem-search {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 13px;
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  color: #64748B;
+}
+
+.problem-search input {
+  width: 100%;
+  padding: 12px 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #0F172A;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.problem-filters select {
+  padding: 12px;
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  background: white;
+  color: #0F172A;
+  font-family: inherit;
+  font-size: 11px;
+}
+
+/* Problem list */
+
+.problems-list {
+  background: white;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 23px;
+}
+
+.problems-list-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.problems-list-heading h2 {
+  color: #0F172A;
+  font-size: 16px;
+}
+
+.problems-list-heading span {
+  color: #64748B;
+  font-size: 11px;
+}
+
+.problem-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.problem-card {
+  padding: 20px;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.problem-card:hover {
+  box-shadow: 0 5px 16px rgba(15, 23, 42, 0.07);
+  transform: translateY(-2px);
+}
+
+.problem-card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 17px;
+}
+
+.priority-badge,
+.status-badge {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.priority-badge.critical {
+  background: #FEE2E2;
+  color: #B91C1C;
+}
+
+.priority-badge.high {
+  background: #FFEDD5;
+  color: #C2410C;
+}
+
+.priority-badge.medium {
+  background: #FEF3C7;
+  color: #92400E;
+}
+
+.priority-badge.low {
+  background: #DBEAFE;
+  color: #1D4ED8;
+}
+
+.status-badge.open {
+  background: #F1F5F9;
+  color: #475569;
+}
+
+.status-badge.in-progress {
+  background: #DBEAFE;
+  color: #1D4ED8;
+}
+
+.status-badge.resolved {
+  background: #DCFCE7;
+  color: #15803D;
+}
+
+.problem-card h3 {
+  color: #0F172A;
+  font-size: 15px;
+  margin-bottom: 7px;
+}
+
+.problem-category {
+  color: #1E3A5F;
+  font-size: 11px;
+  margin-bottom: 17px;
+}
+
+.problem-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.problem-meta span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #64748B;
+  font-size: 10px;
+}
+
+.view-problem-button {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #1E3A5F;
+  background: white;
+  color: #1E3A5F;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.view-problem-button:hover {
+  background: #1E3A5F;
+  color: white;
+}
+
+/* Empty state */
+
+.problems-empty {
+  text-align: center;
+  padding: 55px 15px;
+  color: #94A3B8;
+}
+
+.problems-empty h3 {
+  color: #0F172A;
+  margin: 14px 0 7px;
+  font-size: 15px;
+}
+
+.problems-empty p {
+  font-size: 12px;
+}
+
+/* Details modal */
+
+.problem-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.problem-modal {
+  width: 100%;
+  max-width: 520px;
+  max-height: 85vh;
+  overflow-y: auto;
+  background: white;
+  border-radius: 14px;
+  padding: 25px;
+}
+
+.problem-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.problem-modal-header h2 {
+  color: #0F172A;
+  font-size: 17px;
+}
+
+.problem-modal-header button {
+  border: none;
+  background: #F1F5F9;
+  color: #0F172A;
+  border-radius: 6px;
+  padding: 7px;
+  cursor: pointer;
+}
+
+.problem-modal > h3 {
+  color: #0F172A;
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.modal-badges {
+  display: flex;
+  gap: 9px;
+  margin-bottom: 22px;
+}
+
+.problem-detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 12px 0;
+  border-bottom: 1px solid #E2E8F0;
+  font-size: 12px;
+}
+
+.problem-detail-row strong {
+  color: #0F172A;
+}
+
+.problem-detail-row span {
+  color: #64748B;
+  text-align: right;
+}
+
+.problem-description {
+  margin-top: 20px;
+}
+
+.problem-description strong,
+.problem-photo strong {
+  color: #0F172A;
+  font-size: 12px;
+}
+
+.problem-description p {
+  color: #64748B;
+  font-size: 12px;
+  line-height: 1.7;
+  margin-top: 9px;
+  white-space: pre-wrap;
+}
+
+.anonymous-note {
+  background: #F1F5F9;
+  color: #1E3A5F;
+  padding: 11px;
+  border-radius: 7px;
+  margin-top: 15px;
+  font-size: 11px;
+}
+
+.problem-photo {
+  margin-top: 20px;
+}
+
+.problem-photo img {
+  display: block;
+  width: 100%;
+  max-height: 250px;
+  object-fit: contain;
+  margin-top: 10px;
+  border-radius: 8px;
+  background: #F1F5F9;
+}
+
+.close-details-button {
+  width: 100%;
+  margin-top: 22px;
+  padding: 12px;
+  background: #1E3A5F;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+  .problems-page {
+    padding: 18px;
+  }
+
+  .problems-title {
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .problems-title h1 {
+    font-size: 22px;
+  }
+
+  .problem-filters {
+    flex-direction: column;
+  }
+
+  .problem-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .problems-list {
+    padding: 15px;
+  }
+
+  .problem-count {
+    padding: 10px;
+  }
+}
+
+/* Problem Status Management */
+
+.status-management {
+  margin-top: 25px;
+  padding: 18px;
+  background: #F1F5F9;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+}
+
+.status-management h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #0F172A;
+  font-size: 14px;
+}
+
+.status-management > p {
+  color: #64748B;
+  font-size: 11px;
+  margin: 9px 0 14px;
+}
+
+.status-management select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #CBD5E1;
+  border-radius: 7px;
+  background: white;
+  color: #0F172A;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.status-badge.awaiting-verification {
+  background: #F3E8FF;
+  color: #7E22CE;
+}
+
+.verification-note {
+  padding: 10px;
+  margin-top: 12px !important;
+  background: #F3E8FF;
+  color: #7E22CE !important;
+  border-radius: 6px;
+  line-height: 1.5;
+}
+
+.resolved-note {
+  padding: 10px;
+  margin-top: 12px !important;
+  background: #DCFCE7;
+  color: #15803D !important;
+  border-radius: 6px;
+  line-height: 1.5;
+}
+
+
+.assigned-team-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #1E3A5F;
+  background: #F1F5F9;
+  padding: 9px 11px;
+  border-radius: 6px;
+  font-size: 11px;
+  margin-bottom: 15px;
+}
+
+.team-assignment {
+  margin-top: 22px;
+  padding: 18px;
+  background: #F1F5F9;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+}
+
+.team-assignment h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #0F172A;
+  font-size: 14px;
+}
+
+.team-assignment p {
+  color: #64748B;
+  font-size: 11px;
+  margin: 8px 0 13px;
+}
+
+.team-assignment select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #CBD5E1;
+  border-radius: 7px;
+  background: white;
+  color: #0F172A;
+  font-family: inherit;
+  font-size: 12px;
+}
