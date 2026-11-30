@@ -3,6 +3,10 @@ import React, { useState } from 'react';
 import { UserPlus } from 'lucide-react';
 import './Register.css';
 
+const API_URL = (
+  import.meta.env.VITE_API_URL || 'http://localhost:5000'
+).replace(/\/$/, '');
+
 function Register({ onBackToLogin }) {
   const [form, setForm] = useState({
     username: '',
@@ -30,16 +34,13 @@ function Register({ onBackToLogin }) {
     setLoading(true);
 
     try {
-      const response = await fetch(
-        'http://localhost:5000/api/auth/register',
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify(form)
-        }
-      );
+      const response = await fetch(`${API_URL}/api/auth/register`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(form)
+      });
 
       const data = await response.json();
 
@@ -61,7 +62,11 @@ function Register({ onBackToLogin }) {
       }, 1500);
 
     } catch (err) {
-      setError(err.message);
+      setError(
+        err instanceof TypeError
+          ? 'Cannot connect to Campus 360 server. Please try again.'
+          : err.message
+      );
     } finally {
       setLoading(false);
     }
@@ -74,6 +79,7 @@ function Register({ onBackToLogin }) {
         <div className="register-logo">360</div>
 
         <h1>Create Account</h1>
+
         <p className="register-subtitle">
           Join your campus community
         </p>
@@ -87,7 +93,6 @@ function Register({ onBackToLogin }) {
         )}
 
         <form onSubmit={handleSubmit}>
-
           <label>Username</label>
           <input
             name="username"
@@ -135,7 +140,6 @@ function Register({ onBackToLogin }) {
             <UserPlus size={17} />
             {loading ? 'Creating Account...' : 'Register'}
           </button>
-
         </form>
 
         <p className="register-login">

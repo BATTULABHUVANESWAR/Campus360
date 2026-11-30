@@ -3,6 +3,10 @@ import React, { useState } from 'react';
 import { LockKeyhole, Mail, LogIn, UserPlus } from 'lucide-react';
 import './Login.css';
 
+const API_URL = (
+  import.meta.env.VITE_API_URL || 'http://localhost:5000'
+).replace(/\/$/, '');
+
 function Login({ onLogin, onRegister }) {
   const [form, setForm] = useState({
     email: '',
@@ -26,16 +30,13 @@ function Login({ onLogin, onRegister }) {
     setError('');
 
     try {
-      const response = await fetch(
-        'http://localhost:5000/api/auth/login',
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify(form)
-        }
-      );
+      const response = await fetch(`${API_URL}/api/auth/login`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(form)
+      });
 
       const data = await response.json();
 
@@ -43,14 +44,15 @@ function Login({ onLogin, onRegister }) {
         throw new Error(data.message || 'Login failed');
       }
 
-      // Save the authentication token
       localStorage.setItem('college360-token', data.token);
-
-      // Pass authenticated user to App
       onLogin(data.user);
 
     } catch (err) {
-      setError(err.message);
+      setError(
+        err instanceof TypeError
+          ? 'Cannot connect to Campus 360 server. Please try again.'
+          : err.message
+      );
     } finally {
       setLoading(false);
     }
@@ -73,7 +75,6 @@ function Login({ onLogin, onRegister }) {
         )}
 
         <form onSubmit={handleSubmit}>
-
           <label>
             <Mail size={16} /> Email Address
           </label>
@@ -104,13 +105,12 @@ function Login({ onLogin, onRegister }) {
             <LogIn size={17} />
             {loading ? 'Logging in...' : 'Login'}
           </button>
-
         </form>
 
         <div className="login-register">
           <span>Don't have an account?</span>
 
-          <button onClick={onRegister}>
+          <button type="button" onClick={onRegister}>
             <UserPlus size={15} /> Register
           </button>
         </div>
