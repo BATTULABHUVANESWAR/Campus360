@@ -17,7 +17,7 @@ import Problems from './pages/Problems';
 import PeopleTeams from './pages/PeopleTeams';
 import AdminDashboard from './pages/AdminDashboard';
 
-const API_URL = 'http://localhost:5000';
+const API_URL = 'http://localhost:5000'|| https://campus360-backend-q43u.onrender.com;
 
 function App() {
   const [activePage, setActivePage] = useState('Dashboard');
