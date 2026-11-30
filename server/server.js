@@ -8,6 +8,7 @@ const authRoutes = require('./routes/auth');
 const { protect, authorize } = require('./middleware/authMiddleware');
 
 const app = express();
+
 const allowedOrigins = [
   'http://localhost:5173',
   process.env.CLIENT_URL
@@ -24,16 +25,15 @@ app.use(cors({
 }));
 
 app.use(express.json());
+
 app.use('/api/auth', authRoutes);
 
 app.get('/', (req, res) => {
   res.json({
-    message: 'College 360 API is running!'
+    message: 'Campus 360 API is running!'
   });
 });
 
-
-// Test: Any logged-in user
 app.get('/api/test/protected', protect, (req, res) => {
   res.json({
     message: 'You are authenticated!',
@@ -41,7 +41,6 @@ app.get('/api/test/protected', protect, (req, res) => {
   });
 });
 
-// Test: Admin only
 app.get(
   '/api/test/admin',
   protect,
@@ -59,7 +58,7 @@ const startServer = async () => {
   await connectDB();
 
   app.listen(PORT, () => {
-    console.log(`Server running on http://localhost:${PORT}`);
+    console.log(`Campus 360 API running on port ${PORT}`);
   });
 };
 
